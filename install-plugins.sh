@@ -7,6 +7,7 @@ PLUGINS=(
   "io.github.grichard99.omaproton-vpn|https://github.com/grichard99/omaproton-vpn.git"
   "io.github.erikburdett.wavebar|https://github.com/ErikBurdett/omarchy-wavebar.git"
   "njpatel.omabot|https://github.com/njpatel/omabot.git"
+  "typecraft.omacast|https://github.com/typecraft-dev/oma-cast.git"
 )
 
 echo "==> Installing Omarchy plugins..."
@@ -21,9 +22,20 @@ for entry in "${PLUGINS[@]}"; do
   fi
 done
 
+# omacast's CLI lives in the plugin; `omacast install` links it into
+# ~/.local/bin and builds the flea-search helper when cargo is present.
+# The Alt+Space binding is hypr/.config/hypr/omacast.lua, stowed by init.sh.
+omacast_dir="$HOME/.config/omarchy/plugins/typecraft.omacast"
+if [ -x "$omacast_dir/bin/omacast" ] && [ ! -e "$HOME/.local/bin/omacast" ]; then
+  echo ""
+  echo "==> Linking the omacast CLI..."
+  "$omacast_dir/bin/omacast" install
+  echo "  ✓ omacast CLI linked"
+fi
+
 echo ""
 echo "==> Rescanning plugins..."
-omarchy plugin rescan
+omarchy-shell -q shell rescanPlugins
 echo "  ✓ Plugins rescanned"
 
 echo ""
