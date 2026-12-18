@@ -112,3 +112,6 @@ o.window("spotifast", { workspace = "3 silent" })
 o.window({ class = "^steam$" }, { workspace = "4 silent", no_initial_focus = true, focus_on_activate = false })
 o.window({ class = "^steam$", title = "^Steam$" }, { tile = true })
 o.window({ class = "^steam$", title = "Friends List" }, { tile = true })
+
+-- Herdr desktop app: workspace 5, unfocused on autostart.
+o.window({ class = "^herdr-app$" }, { workspace = "5 silent", no_initial_focus = true, focus_on_activate = false })
