@@ -60,6 +60,7 @@ install_claude() {
   setsid uwsm-app -- /usr/bin/claude-desktop >/dev/null 2>&1 &
 }
 install_app "Claude" claude-desktop install_claude
+install_app "Herdr" herdr-app omarchy install ai herdr
 
 echo ""
 echo "==> Installing apps..."

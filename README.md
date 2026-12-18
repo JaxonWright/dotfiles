@@ -61,6 +61,7 @@ Run other scripts as you desire.
 | `foot` | Foot terminal config | Delegates to Omarchy theme |
 | `ghostty` | Ghostty terminal config | Delegates to Omarchy theme |
 | `git` | Global git config (`~/.config/git/config`) | Replaces `~/.gitconfig` |
+| `herdr-app` | Herdr desktop app settings and keybindings | Symlinked `keys.json` stops `omarchy-refresh-herdr-app` from resetting it. The theme comes from Omarchy (`themes/omarchy.json`), not this repo |
 | `hypr` | Hyprland compositor (Lua config) | Quattro format |
 | `starship` | Shell prompt | |
 | `uwsm` | Universal Wayland Session Manager | |

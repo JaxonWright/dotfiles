@@ -17,7 +17,11 @@ else
   TARGET_FLAG=""
 fi
 
-STOWABLE="alacritty bash brave foot ghostty git hypr kitty starship uwsm walker"
+STOWABLE="alacritty bash brave foot ghostty git herdr-app hypr kitty starship uwsm walker"
+
+# A real directory, so stow links the files inside instead of symlinking the
+# whole directory into the repo (Herdr writes its state next to its settings).
+mkdir -p "$HOME/.config/herdr-app"
 
 stow_pkg() {
   local pkg="$1"
